@@ -1,0 +1,16 @@
+.ipynb_checkpoints/
+__pycache__/
+*.nc
+*.zarr/
+*.tif
+.DS_Store
+.venv/
+salidas/cache/
+salidas/ejecutados/
+salidas/respaldo_word/
+salidas/figuras_de_notebooks_hoy/
+salidas/paquete_resultados.zip
+barro_colorado/
+revision_rubrica.md
+docs/presentacion_final.pptx
+docs/presentacion_final.pdf

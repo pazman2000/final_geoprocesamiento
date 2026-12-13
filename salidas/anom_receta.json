@@ -1,0 +1,54 @@
+{
+  "creado_utc": "2026-12-13T04:14:43+00:00",
+  "python": "3.11.16",
+  "paquetes": {
+    "numpy": "2.4.6",
+    "pandas": "3.1.1",
+    "xarray": "2026.9.0",
+    "statsmodels": "0.15.0",
+    "pymannkendall": "1.4.3",
+    "scipy": "1.17.1"
+  },
+  "parametros": {
+    "VARS_OPT": [
+      "NDVI",
+      "NDWI_gao"
+    ],
+    "VARS_RAD": [
+      "vh_db",
+      "vh_menos_vv_db",
+      "vv_db"
+    ],
+    "REF_INI": "2018-01-01",
+    "REF_FIN": "2019-05-31",
+    "Z_UMBRAL": 2.0,
+    "PERSISTENCIA": 3,
+    "CAIDA_MIN": {
+      "NDVI": 0.1,
+      "NDWI_gao": 0.08,
+      "vh_db": 1.0,
+      "vh_menos_vv_db": 1.0,
+      "vv_db": 1.0
+    },
+    "HUECO_MAX": 2,
+    "MAX_DESFASE": 2,
+    "HECHOS": [
+      "2019-06"
+    ],
+    "VENTANA_HECHO": 3,
+    "STL_TREND": 13,
+    "ALPHA_FDR": 0.05
+  },
+  "cubo": {
+    "creado_utc": "2026-12-13T04:14:10+00:00",
+    "version_paquete": "0.2.0"
+  },
+  "estratificacion": "del cubo",
+  "metodo": {
+    "climatologia": "armónico anual robusto sobre los meses observados de la referencia",
+    "dispersion": "1.4826 x MAD",
+    "anomalia": "a = obs - clim; z = a / sigma",
+    "quiebre": "STL descriptivo; caída sostenida de la tendencia; fecha afinada con la primera racha de anomalías observadas; aceptación por dos sensores o hecho documentado con racha",
+    "tendencia": "Mann-Kendall Hamed-Rao + Sen sobre medianas anuales; MK estacional; FDR Benjamini-Hochberg"
+  }
+}

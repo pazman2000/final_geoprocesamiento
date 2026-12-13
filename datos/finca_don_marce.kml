@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+<Document id="root_doc">
+<Schema name="finca_don_marce" id="finca_don_marce">
+	<SimpleField name="nombre" type="string"></SimpleField>
+	<SimpleField name="area_ha" type="float"></SimpleField>
+	<SimpleField name="perimetro_km" type="float"></SimpleField>
+</Schema>
+<Folder><name>finca_don_marce</name>
+  <Placemark id="finca_don_marce.1">
+	<Style><LineStyle><color>ff0000ff</color></LineStyle><PolyStyle><fill>0</fill></PolyStyle></Style>
+	<ExtendedData><SchemaData schemaUrl="#finca_don_marce">
+		<SimpleData name="nombre">Finca Don Marce</SimpleData>
+		<SimpleData name="area_ha">854.9</SimpleData>
+		<SimpleData name="perimetro_km">11.41</SimpleData>
+	</SchemaData></ExtendedData>
+      <Polygon><outerBoundaryIs><LinearRing><coordinates>-73.19656,11.301061 -73.192917,11.29275 -73.187056,11.28576 -73.18175,11.281643 -73.170424,11.275505 -73.166701,11.282651 -73.168205,11.29873 -73.171531,11.307118 -73.188243,11.313332 -73.19656,11.301061</coordinates></LinearRing></outerBoundaryIs></Polygon>
+  </Placemark>
+</Folder>
+</Document></kml>

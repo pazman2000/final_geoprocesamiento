@@ -1,0 +1,15 @@
+﻿variable,dims,dtype,unidad,descripcion,fuente,cobertura_temporal,fraccion_valida
+B03,"time_s2,y,x",float32,reflectancia (0-1),"Sentinel-2 verde, mediana mensual",Sentinel-2 L2A,2018-01-01 a 2025-12-01 (96),0.993
+B04,"time_s2,y,x",float32,reflectancia (0-1),"Sentinel-2 rojo, mediana mensual",Sentinel-2 L2A,2018-01-01 a 2025-12-01 (96),0.993
+B08,"time_s2,y,x",float32,reflectancia (0-1),"Sentinel-2 infrarrojo cercano, mediana mensual",Sentinel-2 L2A,2018-01-01 a 2025-12-01 (96),0.993
+B11,"time_s2,y,x",float32,reflectancia (0-1),"Sentinel-2 infrarrojo de onda corta, mediana mensual",Sentinel-2 L2A,2018-01-01 a 2025-12-01 (96),0.993
+en_finca,"y,x",bool,booleano,píxel dentro del polígono de la finca,finca.geojson,,
+estrato,"y,x",int8,código,"estrato en 2018: 1 = banano, 2 = otra cobertura, 0 = fuera de la finca",estratos_2018.csv (interpretación visual),,
+n_obs_s2,time_s2,int16,meses,observaciones válidas por mes (de al menos un píxel),Sentinel-2 L2A,2018-01-01 a 2025-12-01 (96),
+NDVI,"time_s2,y,x",float32,índice,"(B08-B04)/(B08+B04), mediana mensual",Sentinel-2 L2A,2018-01-01 a 2025-12-01 (96),0.993
+NDWI_gao,"time_s2,y,x",float32,índice,(B08-B11)/(B08+B11): agua en la vegetación,Sentinel-2 L2A,2018-01-01 a 2025-12-01 (96),0.993
+NDWI_mcfeeters,"time_s2,y,x",float32,índice,(B03-B08)/(B03+B08): cuerpos de agua,Sentinel-2 L2A,2018-01-01 a 2025-12-01 (96),0.993
+segmento,"y,x",int32,id,identificador del segmento (0 = fuera de la finca),segmentación del proyecto,,
+vh_db,"time_s1,y,x",float32,dB,"Sentinel-1 RTC VH gamma0, mediana mensual",Sentinel-1 RTC,2018-01-01 a 2025-12-01 (96),1.0
+vh_menos_vv_db,"time_s1,y,x",float32,dB,VH - VV,Sentinel-1 RTC,2018-01-01 a 2025-12-01 (96),1.0
+vv_db,"time_s1,y,x",float32,dB,"Sentinel-1 RTC VV gamma0, mediana mensual",Sentinel-1 RTC,2018-01-01 a 2025-12-01 (96),1.0

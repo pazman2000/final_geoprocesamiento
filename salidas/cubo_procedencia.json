@@ -1,0 +1,109 @@
+{
+  "creado_utc": "2026-12-13T04:14:13+00:00",
+  "python": "3.11.16",
+  "paquetes": {
+    "xarray": "2026.9.0",
+    "numpy": "2.4.6",
+    "pandas": "3.1.1",
+    "rioxarray": "0.19.0",
+    "zarr": "3.1.6",
+    "geopandas": "1.2.0",
+    "rasterio": "1.4.4",
+    "scikit-learn": "1.9.1"
+  },
+  "version_finca_cubo": "0.2.0",
+  "proyecto": {
+    "nombre": "Don_Marce",
+    "anio_ref": 2018,
+    "clases": {
+      "1": "Banano denso (sano)",
+      "2": "Banano afectado o en declive",
+      "3": "Suelo desnudo, seco o erradicado",
+      "4": "Vegetación baja o regeneración",
+      "5": "Agua y otros"
+    }
+  },
+  "dimensiones": {
+    "y": 438,
+    "x": 348,
+    "time_s2": 96,
+    "time_s1": 96
+  },
+  "archivos_fuente": [
+    {
+      "archivo": "composites_s1_mensual.nc",
+      "bytes": 131546543,
+      "sha256": "11333b9752d24cf9a4220234da0adbb94b05dd7b90edd7b31d1f2c5ec747b780",
+      "modificado": "2026-12-13T04:13:29+00:00"
+    },
+    {
+      "archivo": "composites_s2_mensual.nc",
+      "bytes": 294470232,
+      "sha256": "2f27912d811b8675d5923ef26fcbb906c1f3c8f64bdabd3967d20ebbc3ec3dd4",
+      "modificado": "2026-12-13T03:40:02+00:00"
+    },
+    {
+      "archivo": "cubo_diccionario_datos.csv",
+      "bytes": 1833,
+      "sha256": "e882816cd3793a4b77cca6594577aa982106ed11ec31b3d255181bc0ca26c651",
+      "modificado": "2026-12-13T04:14:13+00:00"
+    },
+    {
+      "archivo": "escenas_s2.csv",
+      "bytes": 109885,
+      "sha256": "1d1ffde31348c5660042947b36f07b7ca66878cf93d80fc7919faaa5ee0ad3e5",
+      "modificado": "2026-12-13T03:32:29+00:00"
+    },
+    {
+      "archivo": "estratos_2018.csv",
+      "bytes": 47204,
+      "sha256": "ef870996a2e385f2534b64701b37acb2776822500aadc4eff9908bac8b409158",
+      "modificado": "2026-12-13T04:14:01+00:00"
+    },
+    {
+      "archivo": "estratos_2018_final.gpkg",
+      "bytes": 1347584,
+      "sha256": "35f28c5d656fe84a9e1685745d5da280b4628dd3e491c55b44f5017c0b75a1aa",
+      "modificado": "2026-12-13T04:14:01+00:00"
+    },
+    {
+      "archivo": "estratos_2018_propuesta.gpkg",
+      "bytes": 1482752,
+      "sha256": "3cc4e41e7ee67195fb3fa0389e3db45a9f96b19fe217a61a8360022423a65d2e",
+      "modificado": "2026-12-13T04:14:01+00:00"
+    },
+    {
+      "archivo": "finca.geojson",
+      "bytes": 515,
+      "sha256": "d920ffe1e8c2becd964f81327f40f1e0c641e723f78c8fbb8879bfde2ead6197",
+      "modificado": "2026-12-13T03:32:18+00:00"
+    },
+    {
+      "archivo": "obs_validas_por_pixel.tif",
+      "bytes": 1221186,
+      "sha256": "914bfc97f46f746b87f22b4b0520d0f9549d4c70c1cff8d2a06244196a157433",
+      "modificado": "2026-12-13T03:40:03+00:00"
+    },
+    {
+      "archivo": "segmentos.gpkg",
+      "bytes": 1277952,
+      "sha256": "3c1c3c6010ed48f8d8b6a767f28c3ae5fba545a1e8920c2906c475e3b71973f2",
+      "modificado": "2026-12-13T04:13:54+00:00"
+    },
+    {
+      "archivo": "segmentos.tif",
+      "bytes": 613380,
+      "sha256": "6562dc5b0dcf5bb724cabd339443b923a090ec15dde76e247f96be7425922e5b",
+      "modificado": "2026-12-13T04:13:53+00:00"
+    },
+    {
+      "archivo": "serie_finca_s2.csv",
+      "bytes": 22571,
+      "sha256": "15e80a7ea693601a5939978f57fcef4063c4daf3cb6f2b691eada80135b639e5",
+      "modificado": "2026-12-13T03:39:49+00:00"
+    }
+  ],
+  "extra": {
+    "estratos_revisados_a_mano": false
+  }
+}
