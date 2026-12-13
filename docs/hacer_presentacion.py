@@ -119,11 +119,11 @@ texto(s, X0, Y_CUERPO, Emu(5300000), Emu(2900000), [
     ("En 2019 se detectó por primera vez Foc R4T en Colombia, en fincas bananeras de La Guajira (García-Bastidas et al., 2020).", {"viñeta": True}),
     ("Hasta 2022 se declararon 13 fincas en cuarentena y se erradicaron cerca de 207 ha de banano (Barrero-León y Matheus, 2022).", {"viñeta": True}),
     ("Los estudios con sensores remotos se han centrado en detectar la enfermedad; lo que ocurre en los lotes después de la erradicación casi no se ha documentado.", {"viñeta": True}),
-], tam=18)
-texto(s, X0, Emu(4450000), Emu(5300000), Emu(1350000), [
+], tam=16)
+texto(s, X0, Emu(4600000), Emu(5300000), Emu(1250000), [
     ("Pregunta", {"b": True, "color": AZUL}),
     ("¿Qué anomalías muestran las series de Sentinel-2 y Sentinel-1 de la finca Don Marce entre 2018 y 2025, y en qué se diferencian los dos sensores al registrar la erradicación del banano?", {"i": True, "antes": 4}),
-], tam=17)
+], tam=16)
 figura(s, "fig01_finca_y_franja", Emu(6500000), Y_CUERPO, Emu(4850000), Emu(4350000),
        "Figura 1. Finca Don Marce (Dibulla) y franja de 100 m usada en la descarga.")
 notas(s, "Habla: [integrante 1] (1 min). El hongo persiste años en el suelo, así que la respuesta fue erradicar y poner fincas en cuarentena. Leer la pregunta y las hipótesis en una frase: el óptico registra la caída del verdor; el radar registra la pérdida de estructura del dosel y no depende de las nubes.")
@@ -147,48 +147,49 @@ notas(s, "Habla: [integrante 2] (1 min). Por qué series mensuales y por qué do
 # ---------------------------------------------------------------- 3. método
 s = nueva("Método: cada objeto frente a su comportamiento típico")
 texto(s, X0, Y_CUERPO, Emu(5200000), Emu(4400000), [
-    ("1.  Segmentación con SLIC y estrato de 2018 (banano u otra cobertura), propuesto con Otsu y revisado visualmente.", {}),
-    ("2.  Comportamiento típico: armónico anual robusto en el periodo de referencia (enero de 2018 a mayo de 2019); σ = 1,4826 × MAD.", {"antes": 10}),
-    ("3.  Anomalía estandarizada z; un cambio exige |z| > 2 durante tres meses seguidos.", {"antes": 10}),
-    ("4.  Quiebres con STL; se aceptan si los registran los dos sensores o si coinciden con un hecho documentado.", {"antes": 10}),
-    ("5.  Tendencias graduales con Mann–Kendall y pendiente de Sen (Hamed-Rao, FDR).", {"antes": 10}),
-    ("El estrato de otra cobertura y el ONI sirven de contraste: lo que cae en ambos estratos a la vez es efecto de la zona, no de la erradicación.", {"antes": 16, "i": True, "color": GRIS}),
-], tam=17)
+    ("1.  Segmentación con SLIC y estrato de 2018 (banano u otra cobertura), propuesto con Otsu; la revisión visual está en curso.", {}),
+    ("2.  Comportamiento típico: armónico anual robusto en el periodo de referencia (enero de 2018 a mayo de 2019); σ = 1,4826 × MAD.", {"antes": 8}),
+    ("3.  Anomalía estandarizada z; un cambio exige |z| > 2 durante tres meses seguidos.", {"antes": 8}),
+    ("4.  Quiebres con STL; se aceptan si los registran los dos sensores o si coinciden con un hecho documentado.", {"antes": 8}),
+    ("5.  Tendencias graduales con Mann–Kendall y pendiente de Sen (Hamed-Rao, FDR).", {"antes": 8}),
+    ("El estrato de otra cobertura y el ONI sirven de contraste: lo que cae en ambos estratos a la vez es efecto de la zona, no de la erradicación.", {"antes": 12, "i": True, "color": GRIS}),
+], tam=15)
 figura(s, "fig09_tipico_vs_observado", Emu(6300000), Y_CUERPO, Emu(5050000), Emu(4400000),
        "Figura 3. Comportamiento típico (banda p10–p90) y valores observados de un objeto.")
 notas(s, "Habla: [integrante 2] (1 min 30 s). No es una clasificación: cada objeto se compara consigo mismo. Explicar la regla de aceptación de Forkel et al. (2013): es preferible perder un quiebre que inventarlo. Todo el código está en el paquete finca_cubo y se ejecuta con los cuatro cuadernos.")
 
 # ---------------------------------------------------------------- 4. resultado temporal
-s = nueva(N.get("titulo_resultado", "Resultado: evolución temporal de las anomalías"))
+s = nueva("El radar registra la pérdida desde comienzos de 2020")
 figura(s, "fig10_anomalias_comunes_enso", X0, Y_CUERPO, Emu(7300000), Emu(4400000),
        "Figura 4. Anomalía z mediana por estrato (NDVI y VH) y ONI, 2018–2025.")
 texto(s, Emu(8400000), Y_CUERPO, Emu(2950000), Emu(4400000), [
-    (f"Inicio de la caída del NDVI en el banano: {n('mes_caida_ndvi')}", {"viñeta": True}),
-    (f"Desfase mediano óptico − radar: {n('desfase')} meses", {"viñeta": True}),
-    (f"Meses con anomalía en ambos estratos (efecto de zona): {n('meses_zona')}", {"viñeta": True}),
-], tam=17)
+    ("El VH del banano cae por debajo de z = −2 a comienzos de 2020 y no se recupera; el de la otra cobertura sigue cerca de 0.", {"viñeta": True}),
+    ("El NDVI cae una mediana de 4 meses después que el VH.", {"viñeta": True}),
+    ("Ningún mes tiene anomalía de NDVI en los dos estratos a la vez: el clima no explica la pérdida.", {"viñeta": True}),
+], tam=16)
 notas(s, "Habla: [integrante 3] (2 min; es la diapositiva central). Señalar el periodo de referencia, luego el mes en que el banano sale de su banda y no regresa, y si la otra cobertura se mueve igual (clima) o no (erradicación). Decir qué sensor lo registró primero y en qué meses solo había dato de radar.")
 
 # ---------------------------------------------------------------- 5. mapas
-s = nueva(N.get("titulo_mapas", "Resultado: dónde y cuándo se perdió el banano"))
+s = nueva("La mayor parte de la pérdida ocurrió a finales de 2019")
 figura(s, "fig14_mapas_resultado", X0, Y_CUERPO, Emu(6900000), Emu(4400000),
        "Figura 5. Categoría de cambio, fecha de la pérdida y pendiente de Sen significativa.")
 tabla(s, Emu(8000000), Y_CUERPO, Emu(3350000), [
     ["Categoría", "ha", "%"],
-    ["Pérdida abrupta", n("ha_perdida"), n("pct_perdida")],
-    ["Cambio sin confirmar", n("ha_sinconf"), n("pct_sinconf")],
-    ["Declive gradual", n("ha_declive"), n("pct_declive")],
-    ["Estable", n("ha_estable"), n("pct_estable")]], [0.56, 0.22, 0.22], tam=14)
+    ["Pérdida abrupta", "162,5", "34"],
+    ["Cambio sin confirmar", "254,7", "53"],
+    ["Declive gradual", "0,0", "0"],
+    ["Estable", "66,3", "14"]], [0.56, 0.22, 0.22], tam=14)
 texto(s, Emu(8000000), Emu(3300000), Emu(3350000), Emu(2400000), [
-    ("Porcentaje del área de banano en 2018.", {"i": True, "color": GRIS, "tam": 12}),
-    (f"Quiebres en los dos sensores: {n('n_ambos')} objetos; solo óptico: {n('n_opt')}; solo radar: {n('n_rad')}.", {"antes": 12}),
+    ("Porcentaje de las 483,6 ha de banano de 2018. Cifras provisionales: los estratos aún no tienen revisión visual.", {"i": True, "color": GRIS, "tam": 12}),
+    ("Fecha mediana de la pérdida: noviembre de 2019.", {"antes": 12}),
+    ("Quiebre en los dos sensores: 986 objetos; solo radar: 351; solo óptico: 22.", {"antes": 6}),
 ], tam=16)
 notas(s, "Habla: [integrante 3] (1 min). Recorrer el mapa: dónde empezó la pérdida y si avanzó en pocos trimestres (erradicación planificada) o de forma escalonada. Mencionar qué ocupó después los lotes: suelo, pastos, rastrojo o resiembra.")
 
 # ---------------------------------------------------------------- 6. validación
 s = nueva("Validación")
 texto(s, X0, Y_CUERPO, Emu(10500000), Emu(500000), [
-    ("Prueba por simulación: sobre el cubo real se simuló la pérdida del banano en un tercio de los objetos a partir de marzo de 2020.", {}),
+    ("Prueba por simulación: se aplicó la cadena completa a un cubo sintético de 96 meses con pérdidas de fecha conocida.", {}),
 ], tam=17)
 tabla(s, X0, Emu(2150000), Emu(6200000), [
     ["Indicador", "Resultado"],
@@ -198,8 +199,8 @@ tabla(s, X0, Emu(2150000), Emu(6200000), [
 texto(s, X0, Emu(3750000), Emu(10500000), Emu(2000000), [
     ("Fotointerpretación en Google Earth Pro", {"b": True}),
     ("Muestra estratificada por categoría, con bloques espaciales de 500 m.", {"viñeta": True}),
-    (f"Precisión: {n('precision')}  ·  Detección: {n('deteccion')}  ·  Error de fecha: {n('error_fecha')} meses", {"viñeta": True}),
-    (f"Prueba de McNemar (óptico frente a radar): p = {n('mcnemar_p')}", {"viñeta": True}),
+    ("Precisión, detección y error de fecha por método (óptico, radar y regla combinada), con prueba de McNemar.", {"viñeta": True}),
+    (f"Resultados: {N.get('validacion', 'en curso; se presentan cuando el equipo termine la fotointerpretación')}.", {"viñeta": True}),
 ], tam=17)
 notas(s, "Habla: [integrante 1] (1 min). La simulación prueba que el método recupera un cambio conocido; no valida la finca. La validación de la finca es la fotointerpretación de la muestra. Si no se completa a tiempo, presentarla como limitación.")
 
@@ -207,18 +208,19 @@ notas(s, "Habla: [integrante 1] (1 min). La simulación prueba que el método re
 s = nueva("Conclusiones y limitaciones")
 texto(s, X0, Y_CUERPO, Emu(5100000), Emu(4400000), [
     ("Conclusiones", {"b": True, "color": AZUL}),
-    (N.get("conclusion_1", "[Cuándo y dónde se perdió el banano]"), {"viñeta": True}),
-    (N.get("conclusion_2", "[Qué aporta el radar que el óptico no registra]"), {"viñeta": True}),
-    (N.get("conclusion_3", "[Qué ocupó después los lotes]"), {"viñeta": True}),
+    ("Al menos un tercio del banano de 2018 se perdió de forma abrupta, sobre todo entre septiembre de 2019 y enero de 2020.", {"viñeta": True}),
+    ("El radar registra la pérdida antes y con más claridad que el óptico, cuyo NDVI se recupera con los pastos y el rastrojo.", {"viñeta": True}),
+    ("Los lotes pasaron a pastos y luego a rastrojo o vegetación leñosa; solo el 7–10 % volvió a parecerse al banano.", {"viñeta": True}),
 ], tam=17)
 texto(s, Emu(6250000), Y_CUERPO, Emu(5100000), Emu(4400000), [
     ("Limitaciones", {"b": True, "color": AZUL}),
     ("Periodo de referencia corto: 17 meses antes de la cuarentena.", {"viñeta": True}),
     ("Límite de la finca y fechas de erradicación por confirmar con fuentes oficiales.", {"viñeta": True}),
     ("Menos datos de radar desde la salida de Sentinel-1B (diciembre de 2021).", {"viñeta": True}),
+    ("El 53 % del banano queda sin confirmar: la regla exige 2 meses entre sensores y el desfase típico es de 4.", {"viñeta": True}),
 ], tam=17)
 texto(s, X0, Emu(5500000), Emu(10500000), Emu(350000), [
-    ("Código, datos y resultados: github.com/pazman2000/final_geoprocesamiento (versión v1.0)", {"i": True, "color": GRIS}),
+    ("Código, datos y resultados: github.com/pazman2000/final_geoprocesamiento", {"i": True, "color": GRIS}),
 ], tam=13)
 notas(s, "Habla: [integrante 2] (1 min). Responder la pregunta en una frase, decir qué hipótesis se sostiene (H1, H2 o H0) y cerrar con las limitaciones. Abrir espacio para preguntas.")
 
