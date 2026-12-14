@@ -9,6 +9,8 @@ from .calidad import escenas_por_mes, tiles_duplicados, obs_validas_por_pixel
 from .analisis import (series_por_objeto, climatologia, anomalias, primera_racha, leer_oni, meses_entre,
                        tendencia_stl, candidatos_quiebre, fechar_quiebre, aceptar_quiebre, tendencia_mk,
                        tendencias_con_fdr, estado_anual, CLASES_TRAYECTORIA)
+from .referencia import (cargar_worldcover, clase_por_objeto, comparar_estados, tabla_metricas,
+                         WORLDCOVER_CLASES, WORLDCOVER_GRUPO, ESTADO_GRUPO)
 from .io_utils import leer_vector, a_id_clase
 from .indices import indice_norm, reflectancia_s2, palsar_db, nisar_db
 from .zonal import zonal_mean, zonal_std

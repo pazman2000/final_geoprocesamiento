@@ -1,0 +1,5 @@
+﻿,comparacion,anio_worldcover,n,concordancia,kappa,precision,deteccion,f1
+0,Pérdida abrupta (positiva) frente a banano estable,2020,665,0.95,0.884,0.961,0.967,0.964
+1,Pérdida abrupta (positiva) frente a banano estable,2021,684,0.923,0.824,0.921,0.964,0.942
+2,Estado después de la pérdida (positiva: leñosa),2020,508,0.986,0.804,0.833,0.789,0.811
+3,Estado después de la pérdida (positiva: leñosa),2021,1097,0.848,0.439,0.41,0.717,0.521

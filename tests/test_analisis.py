@@ -76,3 +76,20 @@ def test_validacion_sintetica(tmp_path):
     r = fc.metricas_validacion(hoja, mapa)
     assert r["por_metodo"].loc["regla combinada", "precision"] == 1
     assert r["error_fecha"]["mediana"] == 1
+
+
+def test_referencia_clase_por_objeto_y_metricas():
+    import numpy as np
+    import pandas as pd
+    from finca_cubo.referencia import clase_por_objeto, comparar_estados
+    seg = np.array([[1, 1, 2, 2], [1, 1, 2, 2], [0, 0, 3, 3]])
+    wc = np.array([[10, 10, 30, 30], [10, 30, 30, 30], [0, 0, 0, 40]])
+    co = clase_por_objeto(seg, wc, min_pix=1).set_index("id_segmento")
+    assert co.loc[1, "clase"] == 10 and abs(co.loc[1, "fraccion"] - 0.75) < 1e-9
+    assert co.loc[2, "clase"] == 30 and co.loc[3, "n_pix"] == 1
+    cad = pd.Series({1: "leñosa", 2: "herbácea", 3: "leñosa", 4: "herbácea"})
+    ref = pd.Series({1: "leñosa", 2: "herbácea", 3: "herbácea", 4: "herbácea"})
+    m, me = comparar_estados(cad, ref)
+    assert me["n"] == 4 and me["concordancia"] == 0.75
+    assert me["precision"] == 0.5 and me["deteccion"] == 1.0
+    assert abs(me["kappa"] - 0.5) < 1e-9
