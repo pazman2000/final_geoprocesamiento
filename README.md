@@ -13,6 +13,11 @@ El proyecto estudia qué pasó con el cultivo de banano de la finca Don Marce tr
 
 No hay clasificación supervisada: el análisis llega hasta la segmentación por objetos y desde ahí trabaja con las series de cada objeto.
 
+## Documentos
+
+- Artículo: [`docs/articulo_final.pdf`](docs/articulo_final.pdf)
+- Presentación final: [`docs/presentacion_final.pdf`](docs/presentacion_final.pdf)
+
 ## Estructura del repositorio
 
 ```
@@ -32,11 +37,11 @@ final_geoprocesamiento/
 ├── tests/                pruebas con series sintéticas (pytest)
 ├── datos/                límite de la finca (GeoJSON y KML)
 ├── salidas/              figuras, tablas y resultados de la corrida
-├── docs/                 presentación y script que la genera
+├── docs/                 artículo y presentación en PDF
 └── requirements.txt      versiones de las librerías usadas
 ```
 
-Los archivos pesados (imágenes descargadas, compuestos `.nc`, cubo `.zarr` y rásteres `.tif`, unos 2 GB) no están en el repositorio: se regeneran al correr los cuadernos.
+Los archivos pesados (imágenes descargadas, compuestos `.nc`, cubo `.zarr` y rásteres `.tif`, unos 2 GB) no están en el repositorio: se regeneran al correr los cuadernos. Sí se incluyen los tres mapas de resultado del cuaderno 04 (`anom_categoria.tif`, `anom_fecha_perdida.tif` y `anom_sen_NDVI_fdr.tif`), que son GeoTIFF optimizados para la nube (COG) de pocos kilobytes.
 
 ## Cuadernos (en este orden)
 

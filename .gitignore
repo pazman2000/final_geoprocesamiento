@@ -13,8 +13,12 @@ salidas/paquete_resultados.zip
 barro_colorado/
 revision_rubrica.md
 docs/presentacion_final.pptx
-docs/presentacion_final.pdf
 docs/hacer_presentacion.py
 docs/Plantilla presentacion FCA.pptx
 docs/~$*
 docs/guia_estudio_exposicion.pdf
+!salidas/anom_categoria.tif
+!salidas/anom_fecha_perdida.tif
+!salidas/anom_sen_NDVI_fdr.tif
+!docs/articulo_final.pdf
+!docs/presentacion_final.pdf
