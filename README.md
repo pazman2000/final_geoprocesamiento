@@ -15,7 +15,6 @@ No hay clasificación supervisada: el análisis llega hasta la segmentación por
 
 ## Documentos
 
-- Artículo: [`docs/articulo_final.pdf`](docs/articulo_final.pdf)
 - Presentación final: [`docs/presentacion_final.pdf`](docs/presentacion_final.pdf)
 
 ## Estructura del repositorio
