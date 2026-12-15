@@ -142,4 +142,4 @@ Las referencias completas están en el documento del proyecto.
 
 ## Uso de inteligencia artificial
 
-Se usó Claude (Anthropic) como asistente para reorganizar el código de los cuadernos en el paquete `finca_cubo`, escribir pruebas y documentación, ejecutar los cuadernos y revisar la consistencia entre el texto y el código. Las decisiones del análisis y la interpretación de los resultados son del equipo, que revisó el contenido y responde por él.
+Se usó Claude (Anthropic) como asistente para reorganizar el código de los cuadernos en el paquete `finca_cubo`, escribir pruebas, apoyar la redacción de la documentación, que el equipo revisó y ajustó, ejecutar los cuadernos y revisar la consistencia entre el texto y el código. Las decisiones del análisis y la interpretación de los resultados son del equipo, que revisó el contenido y responde por él.
